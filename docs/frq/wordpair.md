@@ -8,6 +8,13 @@ title: "WordPair — FRQ Anatomy Demo"
 ("WordPair"). This is the **class design** archetype — you're given a
 specification in prose and asked to write a class that matches it.*
 
+!!! info "Pattern: Class Design"
+    This FRQ is the canonical **Class Design** archetype. Before working
+    through it, skim the
+    [Class Design recipe](patterns.md#2-class-design) in the
+    Pattern Library — once you internalize the recipe, problems like
+    this become formulaic.
+
 ---
 
 ## The legend (color key)
@@ -131,51 +138,19 @@ Go through each rubric item and check the ones your solution satisfies.
 This is exactly what AP graders do. Doing it yourself trains the
 metacognitive skill that catches partial-credit slips on the real exam.
 
-<div class="frq-rubric" id="frq-rubric">
-  <h3>Rubric — 9 points</h3>
-  <ul>
-    <li>
-      <input type="checkbox" data-pts="1">
-      <span>Class is declared <code>public class WordPair</code> with the right name and access modifier.</span>
-      <span class="pts">+1</span>
-    </li>
-    <li>
-      <input type="checkbox" data-pts="1">
-      <span>Class declares two instance fields, one per word, with type <code>String</code>.</span>
-      <span class="pts">+1</span>
-    </li>
-    <li>
-      <input type="checkbox" data-pts="1">
-      <span>Both instance fields are <code>private</code>.</span>
-      <span class="pts">+1</span>
-    </li>
-    <li>
-      <input type="checkbox" data-pts="2">
-      <span>Constructor has signature <code>public WordPair(String first, String second)</code> with matching parameter list (types and order).</span>
-      <span class="pts">+2</span>
-    </li>
-    <li>
-      <input type="checkbox" data-pts="1">
-      <span>Constructor body assigns BOTH parameters to the corresponding fields (no copies, no transformations).</span>
-      <span class="pts">+1</span>
-    </li>
-    <li>
-      <input type="checkbox" data-pts="1">
-      <span><code>getFirst()</code> is declared <code>public String getFirst()</code> and returns the first-word field.</span>
-      <span class="pts">+1</span>
-    </li>
-    <li>
-      <input type="checkbox" data-pts="1">
-      <span><code>getSecond()</code> is declared <code>public String getSecond()</code> and returns the second-word field.</span>
-      <span class="pts">+1</span>
-    </li>
-    <li>
-      <input type="checkbox" data-pts="1">
-      <span>Code compiles. No stray semicolons inside the class body, all braces balanced.</span>
-      <span class="pts">+1</span>
-    </li>
-  </ul>
-</div>
+<div class="rubric-widget"
+     id="frq-rubric"
+     data-id="wordpair-rubric"
+     data-items='[
+       {"text":"Class is declared <code>public class WordPair</code> with the right name and access modifier.","pts":1},
+       {"text":"Class declares two instance fields, one per word, with type <code>String</code>.","pts":1},
+       {"text":"Both instance fields are <code>private</code>.","pts":1},
+       {"text":"Constructor has signature <code>public WordPair(String first, String second)</code> with matching parameter list.","pts":2},
+       {"text":"Constructor body assigns BOTH parameters to the corresponding fields (no copies, no transformations).","pts":1},
+       {"text":"<code>getFirst()</code> is declared <code>public String getFirst()</code> and returns the first-word field.","pts":1},
+       {"text":"<code>getSecond()</code> is declared <code>public String getSecond()</code> and returns the second-word field.","pts":1},
+       {"text":"Code compiles. No stray semicolons inside the class body, all braces balanced.","pts":1}
+     ]'></div>
 
 ---
 
@@ -205,17 +180,60 @@ metacognitive skill that catches partial-credit slips on the real exam.
 
 ---
 
+---
+
+## Spot the bug — WordPair edition
+
+Two buggy attempts at this same FRQ. Pick the bug in each.
+
+<div class="spot-the-bug"
+     data-id="wp-bug-1"
+     data-title="Attempt 1 — does it earn full credit?"
+     data-code="public class WordPair {
+    private String firstWord;
+    private String secondWord;
+
+    public WordPair(String first, String second) {
+        String firstWord = first;
+        secondWord = second;
+    }
+
+    public String getFirst()  { return firstWord; }
+    public String getSecond() { return secondWord; }
+}"
+     data-options='["Looks fine — full 9 points","Line 6 shadows the field with a local variable; &lt;code&gt;getFirst()&lt;/code&gt; will return &lt;code&gt;null&lt;/code&gt;","Accessors should be on their own lines for style","&lt;code&gt;firstWord&lt;/code&gt; and &lt;code&gt;secondWord&lt;/code&gt; should be &lt;code&gt;protected&lt;/code&gt; not &lt;code&gt;private&lt;/code&gt;"]'
+     data-answer="1"
+     data-explain="Line 6 starts with the keyword <code>String</code>, so it declares a brand-new local variable named <code>firstWord</code> that lives only inside the constructor. The instance field is never assigned. <code>getFirst()</code> returns <code>null</code>, costing the &quot;constructor assigns both parameters&quot; rubric point. Drop the <code>String</code> at the start of line 6 — or write <code>this.firstWord = first;</code>."></div>
+
+<div class="spot-the-bug"
+     data-id="wp-bug-2"
+     data-title="Attempt 2 — does it earn full credit?"
+     data-code="public class WordPair {
+    String firstWord;
+    String secondWord;
+
+    public WordPair(String first, String second) {
+        firstWord = first;
+        secondWord = second;
+    }
+
+    public String getFirst()  { return firstWord; }
+    public String getSecond() { return secondWord; }
+}"
+     data-options='["Looks fine — full 9 points","Loses the “both fields are private” rubric point — the fields default to package-private without an access modifier","Forgot the &lt;code&gt;@Override&lt;/code&gt; annotation","&lt;code&gt;getFirst()&lt;/code&gt; should also be &lt;code&gt;private&lt;/code&gt;"]'
+     data-answer="1"
+     data-explain="Both fields are declared without an access modifier, which makes them <em>package-private</em> (Java's default visibility). The spec — and the rubric — both demand <code>private</code> explicitly. This is the easiest point to lose on a class-design FRQ: forgetting <code>private</code> in front of every field. The rest of this attempt is fine."></div>
+
+---
+
 ## What's next
 
-This is the only fully-annotated FRQ on the site so far. In Phase 1B I'll
-add:
+This is the only fully-annotated FRQ so far. Future expansions:
 
-- The **Pattern Library** (the 6 recurring FRQ shapes) with WordPair as
-  the canonical Class Design example
-- **Spot-the-Bug gallery** — 5-10 broken WordPair-style snippets
-- **Pseudocode-first** practice on parts (b) and (c) of WordPair
-  (counting matching pairs in an ArrayList)
-
-For now: go solve [Unit 1 practice](../unit-01-primitives.md) and the
-WordPair demo above. The annotation + pseudocode + rubric pattern is what
-every future FRQ page will follow.
+- **Part (b) of WordPair** — the harder ArrayList traversal piece
+  (counting matching pairs). I'll add it as a second pseudocode-first +
+  rubric block on this same page.
+- **More FRQ Anatomy pages** — one per major released question, all built
+  from the same template (annotated reading → pseudocode → reveal → rubric).
+- See the [Pattern Library](patterns.md) for the broader map of FRQ
+  archetypes and recipes.

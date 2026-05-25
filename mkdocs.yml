@@ -52,6 +52,8 @@ nav:
     - 10 · Recursion: unit-10-recursion.md
   - FRQ Practice:
     - Overview: frq/index.md
+    - Pattern Library: frq/patterns.md
+    - Spot the Bug: frq/spot-the-bug.md
     - WordPair (Anatomy demo): frq/wordpair.md
   - About:
     - Replit setup: setup-replit.md

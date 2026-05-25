@@ -266,12 +266,127 @@ function initWalkthroughs() {
 }
 
 // ------------------------------------------------------------------
+// Rubric Checklist — reusable across every FRQ page.
+// Markup:
+//   <div class="rubric-widget"
+//        data-id="wordpair-rubric"
+//        data-items='[{"text":"Class is declared public","pts":1}, ...]'></div>
+
+function initRubrics() {
+  for (const root of document.querySelectorAll(".rubric-widget:not(.ready)")) {
+    const items = readJSON(root, "data-items") || [];
+    const id = root.dataset.id || "unnamed";
+    if (items.length === 0) {
+      console.warn("Rubric widget with no items:", root);
+      continue;
+    }
+    root.classList.add("ready", "frq-rubric");
+
+    const ul = document.createElement("ul");
+    items.forEach((it, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <input type="checkbox" data-pts="${Number(it.pts || 1)}" />
+        <span>${it.text}</span>
+        <span class="pts">+${Number(it.pts || 1)}</span>
+      `;
+      ul.appendChild(li);
+    });
+    root.innerHTML = "";
+    const heading = document.createElement("h3");
+    const total = items.reduce((s, it) => s + Number(it.pts || 1), 0);
+    heading.textContent = `Rubric — ${total} points`;
+    root.appendChild(heading);
+    root.appendChild(ul);
+
+    const tally = document.createElement("div");
+    tally.className = "score-tally";
+    root.appendChild(tally);
+
+    const update = () => {
+      let got = 0, max = 0;
+      for (const cb of root.querySelectorAll('input[type="checkbox"]')) {
+        const p = Number(cb.dataset.pts || "1");
+        max += p;
+        if (cb.checked) got += p;
+      }
+      tally.textContent = `Self-graded score: ${got} / ${max}`;
+    };
+    root.addEventListener("change", (e) => {
+      if (e.target.matches('input[type="checkbox"]')) update();
+    });
+    update();
+  }
+}
+
+// ------------------------------------------------------------------
+// Spot-the-Bug — show buggy code, MC on what's wrong, reveal explanation.
+// Markup:
+//   <div class="spot-the-bug"
+//        data-id="bug-1"
+//        data-title="What's wrong with this constructor?"
+//        data-code="line1\nline2"
+//        data-options='["option A","option B","option C","option D"]'
+//        data-answer="1"
+//        data-explain="..."></div>
+
+function initSpotTheBug() {
+  for (const root of document.querySelectorAll(".spot-the-bug:not(.ready)")) {
+    const code = root.dataset.code || "";
+    const title = root.dataset.title || "Spot the bug";
+    const options = readJSON(root, "data-options") || [];
+    const answer = Number(root.dataset.answer || 0);
+    const explain = root.dataset.explain || "";
+    if (options.length === 0) {
+      console.warn("Spot-the-Bug with no options:", root);
+      continue;
+    }
+    root.classList.add("ready");
+    root.innerHTML = `
+      <div class="stb-header">${escapeHtml(title)}</div>
+      <pre class="stb-code"></pre>
+      <div class="stb-prompt">What's the bug?</div>
+      <div class="stb-options"></div>
+      <div class="stb-explain" hidden></div>
+    `;
+    root.querySelector(".stb-code").textContent = code;
+    const optsEl = root.querySelector(".stb-options");
+    const explainEl = root.querySelector(".stb-explain");
+    let locked = false;
+    options.forEach((opt, i) => {
+      const div = document.createElement("div");
+      div.className = "stb-option";
+      div.innerHTML = `<strong>${String.fromCharCode(65 + i)}.</strong> ${opt}`;
+      div.addEventListener("click", () => {
+        if (locked) return;
+        locked = true;
+        const correct = i === answer;
+        for (const o of optsEl.querySelectorAll(".stb-option")) {
+          o.classList.add("locked");
+        }
+        if (correct) div.classList.add("correct");
+        else {
+          div.classList.add("incorrect");
+          optsEl.children[answer].classList.add("correct");
+        }
+        explainEl.hidden = false;
+        explainEl.innerHTML =
+          `<strong>${correct ? "Correct" : "Not quite"}.</strong> ${explain}`;
+      });
+      optsEl.appendChild(div);
+    });
+  }
+}
+
+// ------------------------------------------------------------------
 // Boot — re-run on every page navigation (Material uses instant nav)
 
 function initAll() {
   initFlashcards();
   initMCQuizzes();
   initWalkthroughs();
+  initRubrics();
+  initSpotTheBug();
 }
 
 if (window.document$) {

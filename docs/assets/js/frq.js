@@ -8,7 +8,6 @@ function initFrqAnatomy() {
   const progressEl = document.getElementById("frq-pseudocode-progress");
   const revealBtn = document.getElementById("frq-reveal-btn");
   const solutionEl = document.getElementById("frq-solution");
-  const rubricEl = document.getElementById("frq-rubric");
 
   if (!pseudoEl) return; // not on an FRQ page
 
@@ -49,27 +48,7 @@ function initFrqAnatomy() {
     }
   });
 
-  // --- Rubric checklist -----------------------------------------
-  if (rubricEl) {
-    const tally = document.createElement("div");
-    tally.className = "score-tally";
-    rubricEl.appendChild(tally);
-
-    const updateTally = () => {
-      const checks = rubricEl.querySelectorAll('input[type="checkbox"]');
-      let got = 0, total = 0;
-      for (const cb of checks) {
-        const pts = Number(cb.dataset.pts || "1");
-        total += pts;
-        if (cb.checked) got += pts;
-      }
-      tally.textContent = `Self-graded score: ${got} / ${total}`;
-    };
-    rubricEl.addEventListener("change", (e) => {
-      if (e.target.matches('input[type="checkbox"]')) updateTally();
-    });
-    updateTally();
-  }
+  // (Rubric checklist is now its own data-driven widget in widgets.js)
 
   // --- Annotation tooltips on hover ------------------------------
   // Each [class*="anno-"] element should have a data-tip attribute

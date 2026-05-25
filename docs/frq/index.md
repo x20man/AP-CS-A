@@ -10,16 +10,22 @@ section attacks those gaps head-on.
 | Failure mode | What goes wrong | Tool on this site |
 |---|---|---|
 | **Reading** | Miss the spec, miss preconditions, misread the method signature | **FRQ Anatomy** — color-coded problem statement with hover-tooltips |
-| **Pattern blindness** | Don't recognize "oh, this is a 2D-grid-traversal FRQ" | **Pattern Library** (coming in Phase 1B) |
+| **Pattern blindness** | Don't recognize "oh, this is a 2D-grid-traversal FRQ" | **[Pattern Library](patterns.md)** — the 6 archetypes with code recipes |
 | **Translation** | Know syntax but can't go from prose → Java | **Pseudocode-first textarea** — locked Java box until you write a plan |
-| **Self-checking** | Submit incomplete or buggy work because you can't grade yourself | **Rubric Checklist** — official 9-point rubric as live checkboxes |
-| **Strategic submission** | Give up & leave parts blank instead of writing what you DO know | **Partial-credit drill** (coming in Phase 1B) |
+| **Self-checking** | Submit incomplete or buggy work because you can't grade yourself | **Rubric Checklist** — official rubric as live checkboxes |
+| **Bug blindness** | Can't see your own mistakes | **[Spot the Bug](spot-the-bug.md)** — 5 plausibly-wrong snippets with multiple-choice diagnostics |
 
-## Available demos
+## Available tools
 
-- **[WordPair — class design](wordpair.md)** — the canonical class-design
-  FRQ pattern. Annotated reading, pseudocode-first textarea, sample
-  solution reveal, and live rubric checklist. Try it cold.
+- **[Pattern Library](patterns.md)** — the 6 recurring FRQ shapes, each
+  with a recipe skeleton you can mentally copy when you spot the shape on
+  the real exam.
+- **[Spot the Bug](spot-the-bug.md)** — five buggy snippets modeled after
+  real student mistakes. 30 seconds each. Catches the bugs that cost real
+  points on real exams.
+- **[WordPair FRQ Anatomy](wordpair.md)** — full end-to-end demo: annotated
+  reading → pseudocode-first textarea → solution reveal → live rubric
+  checklist → bonus Spot-the-Bug variations.
 
 ## Recommended use over the year
 
