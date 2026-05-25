@@ -1,5 +1,5 @@
 // FRQ Anatomy widget — pseudocode-first textarea + rubric checklist.
-console.log("[AP-CS-A FRQ] v1 loaded");
+console.log("[AP-CS-A FRQ] v2 loaded");
 
 function initFrqAnatomy() {
   const pseudoEl = document.getElementById("frq-pseudocode");
@@ -13,7 +13,14 @@ function initFrqAnatomy() {
   if (!pseudoEl) return; // not on an FRQ page
 
   // --- Pseudocode unlock gate -----------------------------------
+  // The gate disables the reveal button until you've typed enough pseudocode.
+  // Once you've revealed the solution at least once, the gate stops applying
+  // to the button — it just toggles show/hide freely from then on.
   const MIN_PSEUDO = 50;
+  let hasBeenRevealed = false;
+  const REVEAL_LABEL = "Reveal sample solution";
+  const HIDE_LABEL = "Hide sample solution";
+
   const updateLock = () => {
     const n = pseudoEl.value.trim().length;
     progressEl.textContent = `${n} / ${MIN_PSEUDO} characters`;
@@ -22,18 +29,24 @@ function initFrqAnatomy() {
       revealBtn.disabled = false;
     } else {
       javaLock.classList.add("frq-locked");
-      revealBtn.disabled = true;
+      if (!hasBeenRevealed) revealBtn.disabled = true;
     }
   };
   pseudoEl.addEventListener("input", updateLock);
   updateLock();
 
-  // --- Solution reveal ------------------------------------------
+  // --- Solution toggle (reveal / hide) -------------------------
+  revealBtn.textContent = REVEAL_LABEL;
   revealBtn.addEventListener("click", () => {
-    solutionEl.hidden = false;
-    revealBtn.disabled = true;
-    revealBtn.textContent = "Solution revealed ↓";
-    solutionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (solutionEl.hidden) {
+      solutionEl.hidden = false;
+      hasBeenRevealed = true;
+      revealBtn.textContent = HIDE_LABEL;
+      solutionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      solutionEl.hidden = true;
+      revealBtn.textContent = REVEAL_LABEL;
+    }
   });
 
   // --- Rubric checklist -----------------------------------------
