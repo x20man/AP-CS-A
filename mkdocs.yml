@@ -1,0 +1,84 @@
+site_name: AP Computer Science A
+site_description: Course site for AP CS A — notes, code examples, FRQ practice, and interactive walkthroughs.
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.sections
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  icon:
+    logo: material/code-braces
+
+nav:
+  - Home: index.md
+  - Units:
+    - 1 · Primitive Types: unit-01-primitives.md
+    - 2 · Using Objects: unit-02-objects.md
+    - 3 · Booleans &amp; if: unit-03-booleans.md
+    - 4 · Iteration: unit-04-iteration.md
+    - 5 · Writing Classes: unit-05-classes.md
+    - 6 · Array: unit-06-array.md
+    - 7 · ArrayList: unit-07-arraylist.md
+    - 8 · 2D Array: unit-08-2d-array.md
+    - 9 · Inheritance: unit-09-inheritance.md
+    - 10 · Recursion: unit-10-recursion.md
+  - FRQ Practice:
+    - Overview: frq/index.md
+    - WordPair (Anatomy demo): frq/wordpair.md
+  - About:
+    - Replit setup: setup-replit.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - def_list
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.keys
+
+extra_css:
+  - assets/css/custom.css
+
+extra_javascript:
+  - assets/js/widgets.js
+  - assets/js/frq.js

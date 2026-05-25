@@ -1,0 +1,493 @@
+/* ===========================================================
+   AP CS A — custom widget styling
+   ============================================================ */
+
+/* --- Replit button ---------------------------------------- */
+.replit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  background: #f26207;
+  color: white !important;
+  text-decoration: none !important;
+  margin: 0.4rem 0;
+  transition: background 0.12s;
+}
+.replit-btn:hover {
+  background: #d65300;
+}
+.replit-btn::before {
+  content: "▶";
+  font-size: 0.8em;
+}
+
+/* --- Python Tutor embed ----------------------------------- */
+.pytutor-embed {
+  width: 100%;
+  height: 480px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  margin: 1rem 0;
+  background: #fafafa;
+}
+
+.pytutor-caption {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--md-default-fg-color--light);
+  text-align: center;
+  margin-top: -0.5rem;
+}
+
+/* --- Flashcard deck --------------------------------------- */
+.flashcard-deck {
+  margin: 1rem 0;
+}
+
+.flashcard-deck.empty {
+  padding: 1rem;
+  background: var(--md-code-bg-color);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.flashcard-stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.6rem 0;
+}
+
+.flashcard {
+  perspective: 1500px;
+  height: 200px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(.4,.0,.2,1);
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  text-align: center;
+}
+
+.flashcard-front {
+  border-top: 3px solid var(--md-accent-fg-color);
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+  border-top: 3px solid #1f8a4a;
+  font-size: 1.05rem;
+}
+
+.flashcard-front code,
+.flashcard-front .term {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.flashcard-front .hint {
+  position: absolute;
+  bottom: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--lighter);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flashcard-nav {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flashcard-nav:hover {
+  border-color: var(--md-accent-fg-color);
+}
+
+.flashcard-meter {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--md-default-fg-color--light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- MC quiz ---------------------------------------------- */
+.mc-quiz {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--md-code-bg-color);
+  border-radius: 10px;
+  border-left: 4px solid var(--md-accent-fg-color);
+}
+
+.mc-quiz h4 {
+  margin-top: 0;
+}
+
+.mc-quiz .question-text {
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+.mc-quiz .options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.mc-quiz .option {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.mc-quiz .option:hover {
+  border-color: var(--md-accent-fg-color);
+}
+.mc-quiz .option.correct {
+  border-color: #1f8a4a;
+  background: rgba(31, 138, 74, 0.08);
+}
+.mc-quiz .option.incorrect {
+  border-color: #c63d3d;
+  background: rgba(198, 61, 61, 0.08);
+}
+.mc-quiz .option.locked {
+  cursor: default;
+  pointer-events: none;
+}
+
+.mc-quiz .explain {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--md-default-bg-color);
+  border-radius: 5px;
+  border-left: 3px solid var(--md-accent-fg-color);
+}
+
+.mc-quiz .nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.mc-quiz .nav button {
+  font-family: inherit;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+.mc-quiz .nav button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mc-quiz .score {
+  font-weight: 600;
+}
+
+/* --- Practice problem (admonition styling override) ------ */
+.md-typeset details.practice {
+  border-left: 4px solid #1f8a4a;
+}
+
+/* --- Interactive walkthrough ----------------------------- */
+.walkthrough {
+  margin: 1.5rem 0;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--md-default-bg-color);
+}
+
+.walkthrough-header {
+  background: var(--md-code-bg-color);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.walkthrough-body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0;
+  min-height: 280px;
+}
+
+@media (max-width: 760px) {
+  .walkthrough-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.walkthrough-code {
+  background: var(--md-code-bg-color);
+  padding: 1rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.walkthrough-code .line {
+  display: block;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+}
+.walkthrough-code .line.hl {
+  background: #fff3a3;
+  color: #1f2933;
+}
+
+.walkthrough-narration {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.walkthrough-step-title {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--md-accent-fg-color);
+}
+
+.walkthrough-step-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.walkthrough-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+
+.walkthrough-controls button {
+  font-family: inherit;
+  background: var(--md-accent-fg-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+.walkthrough-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+}
+
+.walkthrough-step-meter {
+  color: var(--md-default-fg-color--light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- FRQ Anatomy ------------------------------------------ */
+.frq-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.frq-prompt {
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  line-height: 1.7;
+}
+
+.frq-prompt h2 {
+  margin-top: 0;
+}
+
+/* Color-coded annotation spans */
+.anno-sig    { background: rgba(74, 119, 219, 0.18); padding: 0.05em 0.25em; border-radius: 3px; border-bottom: 2px solid #4a77db; cursor: help; }
+.anno-pre    { background: rgba(238, 136, 0, 0.18);  padding: 0.05em 0.25em; border-radius: 3px; border-bottom: 2px solid #ee8800; cursor: help; }
+.anno-post   { background: rgba(31, 138, 74, 0.18);  padding: 0.05em 0.25em; border-radius: 3px; border-bottom: 2px solid #1f8a4a; cursor: help; }
+.anno-constr { background: rgba(198, 61, 61, 0.16);  padding: 0.05em 0.25em; border-radius: 3px; border-bottom: 2px solid #c63d3d; cursor: help; }
+.anno-return { background: rgba(150, 70, 200, 0.18); padding: 0.05em 0.25em; border-radius: 3px; border-bottom: 2px solid #9646c8; cursor: help; }
+
+.frq-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: 0.82rem;
+  margin: 0.4rem 0 1.2rem;
+  color: var(--md-default-fg-color--light);
+}
+.frq-legend .swatch {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-right: 0.3em;
+}
+
+.frq-step {
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+}
+
+.frq-step h3 {
+  margin-top: 0;
+}
+
+.frq-textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 0.7rem 0.9rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  background: var(--md-code-bg-color);
+  color: var(--md-default-fg-color);
+  resize: vertical;
+}
+.frq-textarea:focus {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+}
+
+.frq-locked {
+  position: relative;
+}
+.frq-locked::after {
+  content: "Write at least 50 characters of pseudocode above to unlock";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--md-default-fg-color--light);
+  border-radius: 6px;
+  pointer-events: none;
+}
+[data-md-color-scheme="slate"] .frq-locked::after {
+  background: rgba(30, 32, 40, 0.92);
+}
+
+.frq-progress {
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.3rem;
+}
+
+.frq-reveal-btn {
+  background: var(--md-accent-fg-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  margin-top: 0.6rem;
+}
+.frq-reveal-btn:disabled {
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  cursor: not-allowed;
+}
+
+.frq-rubric {
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+}
+
+.frq-rubric h3 {
+  margin-top: 0;
+}
+
+.frq-rubric ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.frq-rubric li {
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--md-default-fg-color--lightest);
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  gap: 0.5rem;
+  align-items: start;
+}
+.frq-rubric li:last-child {
+  border-bottom: none;
+}
+
+.frq-rubric input[type="checkbox"] {
+  margin-top: 0.25rem;
+  cursor: pointer;
+  accent-color: #1f8a4a;
+}
+
+.frq-rubric .pts {
+  color: var(--md-default-fg-color--light);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.frq-rubric .score-tally {
+  margin-top: 0.7rem;
+  font-weight: 600;
+  text-align: right;
+}
